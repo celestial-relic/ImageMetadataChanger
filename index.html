@@ -1,0 +1,153 @@
+<!-- C:\Users\msi1\.gemini\antigravity\scratch\ai-image-shield\index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ai Content Mark Remover for Instagram</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="winter-bg" aria-hidden="true">
+    <div class="aurora"></div>
+    <div class="mountain mountain-back"></div>
+    <div class="mountain mountain-front"></div>
+  </div>
+  <canvas id="winterCanvas" class="winter-canvas" aria-hidden="true"></canvas>
+  <main class="container">
+    <header class="header">
+      <div class="creator-bar">
+        <span class="creator-name">Built by <strong>@vksahil07</strong></span>
+        <span class="creator-sep" aria-hidden="true">•</span>
+        <a class="ig-link" href="https://www.instagram.com/vksahil07/" target="_blank" rel="noopener noreferrer">
+          <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+          Support me on Instagram @vksahil07
+        </a>
+      </div>
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>Ai Content Mark Remover for Instagram</h1>
+      </div>
+      <p class="subtitle">Detect AI markers, strip hidden metadata, and scrub signal watermarks — 100% locally in your browser.</p>
+    </header>
+
+    <!-- Upload Zone -->
+    <section id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload an image to inspect or clean">
+      <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/avif" hidden />
+      <div class="drop-content">
+        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="17 8 12 3 7 8" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="12" y1="3" x2="12" y2="15" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="drop-title">Drop an image here, paste, or <span class="browse-link">browse</span></p>
+        <p class="drop-hint">PNG, JPEG, WebP • Never leaves your device</p>
+      </div>
+    </section>
+
+    <!-- Workspace (shown after image load) -->
+    <section id="workspace" class="workspace hidden">
+      <div class="top-bar">
+        <div class="file-meta">
+          <span id="fileName" class="file-name">image.png</span>
+          <span id="fileDims" class="file-dims">0 × 0 • 0 KB</span>
+        </div>
+        <button id="resetBtn" class="btn btn-ghost" type="button">New Image</button>
+      </div>
+
+      <div class="grid">
+        <!-- Left: Preview -->
+        <div class="card preview-card">
+          <div class="preview-wrap">
+            <img id="previewImg" alt="Uploaded image preview" />
+          </div>
+        </div>
+
+        <!-- Right: Detection + Clean Controls -->
+        <div class="stack">
+          <!-- Detection Card -->
+          <div class="card">
+            <div class="card-head">
+              <h2>AI Detection Scan</h2>
+              <span id="verdictBadge" class="badge badge-neutral">Scanning…</span>
+            </div>
+
+            <div class="meter-wrap">
+              <div class="meter-labels">
+                <span>AI Likelihood Score</span>
+                <strong id="scoreText">0%</strong>
+              </div>
+              <div class="meter-track">
+                <div id="scoreBar" class="meter-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <ul id="findingsList" class="findings-list"></ul>
+
+            <details id="rawMetaDetails" class="details-box">
+              <summary>View extracted metadata &amp; signal breakdown</summary>
+              <pre id="rawMetaOutput" class="raw-meta"></pre>
+            </details>
+          </div>
+
+          <!-- Clean & Scrub Card -->
+          <div class="card">
+            <div class="card-head">
+              <h2>Remove AI Metadata &amp; Markings</h2>
+            </div>
+
+            <div class="options">
+              <div class="format-row">
+                <label for="scrubMode">Cleaning strength</label>
+                <select id="scrubMode">
+                  <option value="max" selected>Maximum Scrub (Recommended)</option>
+                  <option value="standard">Standard Scrub</option>
+                  <option value="meta">Metadata Strip Only (Lossless pixels)</option>
+                </select>
+              </div>
+
+              <div class="format-row">
+                <label for="outputFormat">Output format</label>
+                <select id="outputFormat">
+                  <option value="image/jpeg" selected>JPEG (Recommended for social uploads)</option>
+                  <option value="image/png">PNG (Lossless clean pixels)</option>
+                  <option value="image/webp">WebP</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button id="cleanBtn" class="btn btn-primary" type="button">Clean Image</button>
+              <a id="downloadBtn" class="btn btn-success hidden" download="cleaned.jpg">Download Cleaned</a>
+            </div>
+
+            <!-- Post-Clean Verification -->
+            <div id="verifyBox" class="verify-box hidden">
+              <div class="verify-head">
+                <span class="badge badge-clean">Verified Clean</span>
+                <span id="verifySummary" class="verify-summary"></span>
+              </div>
+              <p id="verifyNote" class="verify-note"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        Note: Stripping C2PA, IPTC <code>DigitalSourceType</code>, XMP, and EXIF removes the explicit tags platforms like Instagram check, and deep scrub weakens fragile invisible watermarks and statistical traces. However, no client-side tool can guarantee immunity against proprietary robust watermarks or server-side neural classifiers.
+      </p>
+    </section>
+  </main>
+
+  <script defer src="winter.js"></script>
+  <script defer src="metadata.js"></script>
+  <script defer src="forensics.js"></script>
+  <script defer src="sanitizer.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
